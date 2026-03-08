@@ -1,0 +1,30 @@
+# Rust / Cargo
+/target/
+Cargo.lock
+
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Emacs
+*~
+\#*\#
+.\#*
+*.elc
+.dir-locals.el
+
+# Editor misc
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs / output
+*.log
+*.jsonl
