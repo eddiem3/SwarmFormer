@@ -1,0 +1,37 @@
+# Area-coverage mission with obstacles and no-fly zones.
+#
+# Models a search-and-inspect scenario: agents must explore a 200×200m
+# grid while avoiding two known obstacles and two no-fly zones.
+# There is no analytical optimum — coverage fraction is the goal.
+#
+# Run with:
+#   cargo run --example load_yaml_mission --package swarm-sim -- missions/coverage_with_obstacles.yaml
+
+name: coverage-with-obstacles
+max_steps: 300
+
+search_space:
+  bounds:
+    - [0.0, 200.0]   # x (metres)
+    - [0.0, 200.0]   # y (metres)
+  resolution: 10.0
+  known_obstacles:
+    - center: [60.0, 80.0]
+      radius: 15.0
+    - center: [140.0, 120.0]
+      radius: 20.0
+
+objectives:
+  - id: maximize-coverage
+    kind: maximize
+    weight: 1.0
+
+constraints:
+  max_agents: 30
+  intervention_cooldown_steps: 8
+  max_interventions_per_100_steps: 6
+  no_fly_zones:
+    - center: [100.0, 100.0]
+      radius: 12.0
+    - center: [30.0, 170.0]
+      radius: 8.0

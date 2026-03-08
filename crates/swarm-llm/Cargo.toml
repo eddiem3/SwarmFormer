@@ -1,0 +1,14 @@
+[package]
+name = "swarm-llm"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+swarm-core = { path = "../swarm-core" }
+swarm-telemetry = { path = "../swarm-telemetry" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+reqwest = { workspace = true }
+thiserror = { workspace = true }

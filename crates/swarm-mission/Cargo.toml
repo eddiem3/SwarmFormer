@@ -1,0 +1,13 @@
+[package]
+name = "swarm-mission"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+swarm-core = { path = "../swarm-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+rand = { workspace = true }
+serde_yaml = { workspace = true }
+thiserror = { workspace = true }

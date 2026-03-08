@@ -1,0 +1,35 @@
+# Ackley function minimization in 5 dimensions.
+#
+# The Ackley function has a nearly flat outer region and a large hole at
+# the origin. In 5D it is substantially harder than 2D and tests the
+# swarm's ability to maintain diversity over a longer run.
+#
+# Run with:
+#   cargo run --example load_yaml_mission --package swarm-sim -- missions/ackley_5d.yaml
+
+name: ackley-5d
+max_steps: 500
+
+search_space:
+  bounds:
+    - [-32.0, 32.0]   # x0
+    - [-32.0, 32.0]   # x1
+    - [-32.0, 32.0]   # x2
+    - [-32.0, 32.0]   # x3
+    - [-32.0, 32.0]   # x4
+  resolution: 2.0
+
+objectives:
+  - id: minimize-ackley
+    kind: minimize
+    weight: 1.0
+    target_value: 0.0
+
+constraints:
+  max_agents: 60
+  intervention_cooldown_steps: 15
+  max_interventions_per_100_steps: 4
+  parameter_bounds:
+    inertia_weight:   [0.3, 0.9]
+    cognitive_weight: [0.5, 2.5]
+    social_weight:    [0.5, 2.5]

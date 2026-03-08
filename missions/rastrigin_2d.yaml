@@ -1,0 +1,32 @@
+# Rastrigin function minimization in 2D.
+#
+# The Rastrigin function has many local minima (a "golf course" surface)
+# and a global minimum of 0 at the origin. It is a standard benchmark
+# for evaluating exploration–exploitation tradeoff.
+#
+# Run with:
+#   cargo run --example load_yaml_mission --package swarm-sim -- missions/rastrigin_2d.yaml
+
+name: rastrigin-2d
+max_steps: 200
+
+search_space:
+  bounds:
+    - [-5.12, 5.12]   # x
+    - [-5.12, 5.12]   # y
+  resolution: 0.5     # grid cell size for coverage tracking
+
+objectives:
+  - id: minimize-rastrigin
+    kind: minimize
+    weight: 1.0
+    target_value: 0.0  # known global minimum — enables convergence_step tracking
+
+constraints:
+  max_agents: 40
+  intervention_cooldown_steps: 10
+  max_interventions_per_100_steps: 5
+  parameter_bounds:
+    inertia_weight:   [0.2, 1.0]
+    cognitive_weight: [0.0, 3.0]
+    social_weight:    [0.0, 3.0]

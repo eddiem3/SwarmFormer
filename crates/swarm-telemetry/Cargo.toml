@@ -1,0 +1,10 @@
+[package]
+name = "swarm-telemetry"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+swarm-core = { path = "../swarm-core" }
+swarm-mission = { path = "../swarm-mission" }
+serde = { workspace = true }
+serde_json = { workspace = true }

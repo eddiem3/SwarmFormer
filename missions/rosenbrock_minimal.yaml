@@ -1,0 +1,15 @@
+# Minimal mission spec — only required fields.
+#
+# Demonstrates that constraints and objectives are fully optional.
+# All omitted fields use safe built-in defaults.
+#
+# Run with:
+#   cargo run --example load_yaml_mission --package swarm-sim -- missions/rosenbrock_minimal.yaml
+
+name: rosenbrock-minimal
+max_steps: 150
+
+search_space:
+  bounds:
+    - [-2.0, 2.0]
+    - [-2.0, 2.0]
